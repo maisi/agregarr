@@ -1,4 +1,4 @@
-FROM node:20.19.5-alpine AS build_image
+FROM node:22.24.0-alpine AS build_image
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ RUN apk add --no-cache \
   python3 make g++ gcc libc6-compat bash \
   build-base cairo-dev pango-dev jpeg-dev giflib-dev pixman-dev
 
-# Keep the global build tool compatible with the Node 20 base image.
+# Keep the global build tool compatible with the Node 22 base image.
 RUN yarn global add node-gyp@11.5.0
 
 COPY package.json yarn.lock ./
@@ -32,7 +32,7 @@ RUN mkdir -p config && touch config/DOCKER
 RUN echo "{\"commitTag\": \"${COMMIT_TAG}\"}" > committag.json
 
 
-FROM node:20.19.5-alpine
+FROM node:22.24.0-alpine
 
 WORKDIR /app
 
